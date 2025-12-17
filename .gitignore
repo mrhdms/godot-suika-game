@@ -1,0 +1,55 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific
+*.translation
+*.import
+*.md5
+
+# Mono-specific ignores (.NET/C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# .NET / C# specific
+bin/
+obj/
+*.csproj
+*.sln
+.vs/
+
+# System/tool-specific
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Rider
+*.sln.iml
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Export presets (コメントアウト - 必要に応じて有効化)
+# export_presets.cfg
+
+# Backup files
+*~
+*.tmp
+*.bak
+*.backup
