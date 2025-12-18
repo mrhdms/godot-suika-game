@@ -25,14 +25,38 @@ public partial class Main : Node2D
 	// 背景の設定
 	private void SetupBackground()
 	{
+		// 背景全体（明るい木目調の色）
 		var background = new ColorRect
 		{
-			Color = new Color(0.95f, 0.95f, 0.9f), // 薄いベージュ
+			Color = new Color(0.95f, 0.88f, 0.75f), // 明るい木目ベージュ
 			Size = new Vector2(GameWidth, GameHeight),
 			Position = Vector2.Zero
 		};
 		AddChild(background);
-		background.ZIndex = -10; // 最背面に配置
+		background.ZIndex = -10;
+
+		// 上部エリア（少し濃い色）
+		var topArea = new ColorRect
+		{
+			Color = new Color(0.92f, 0.85f, 0.70f),
+			Size = new Vector2(GameWidth, 200),
+			Position = Vector2.Zero
+		};
+		AddChild(topArea);
+		topArea.ZIndex = -9;
+
+		// ゲームエリアの背景（容器の後ろ）
+		var gameAreaBg = new ColorRect
+		{
+			Color = new Color(0.98f, 0.96f, 0.92f), // ごく薄いベージュ
+			Size = new Vector2(ContainerWidth, ContainerHeight),
+			Position = new Vector2(
+				ContainerPosition.X - ContainerWidth / 2,
+				ContainerPosition.Y - ContainerHeight / 2
+			)
+		};
+		AddChild(gameAreaBg);
+		gameAreaBg.ZIndex = -8;
 	}
 
 	// 容器（壁）の設定
@@ -81,14 +105,23 @@ public partial class Main : Node2D
 		collision.Shape = shape;
 		wall.AddChild(collision);
 
-		// 見た目（視覚的なフィードバック）
+		// 見た目（木箱風の茶色）
 		var visual = new ColorRect
 		{
-			Color = new Color(0.3f, 0.25f, 0.2f), // 茶色
+			Color = new Color(0.55f, 0.35f, 0.20f), // 木箱の茶色
 			Size = size,
-			Position = -size / 2 // 中心を基準にするため
+			Position = -size / 2
 		};
 		wall.AddChild(visual);
+
+		// 木目風の影を追加（立体感）
+		var shadow = new ColorRect
+		{
+			Color = new Color(0.35f, 0.22f, 0.12f, 0.5f), // 濃い茶色の影
+			Size = new Vector2(size.X, 5),
+			Position = new Vector2(-size.X / 2, size.Y / 2 - 5)
+		};
+		wall.AddChild(shadow);
 	}
 
 	// ゲームオーバーラインの設定

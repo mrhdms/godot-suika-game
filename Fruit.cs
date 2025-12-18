@@ -105,49 +105,30 @@ public partial class Fruit : RigidBody2D
 		collision.Shape = shape;
 		AddChild(collision);
 
-		// 見た目（円形の色）
+		// 見た目（画像スプライト）
 		var visual = new Sprite2D();
-		var image = Image.CreateEmpty((int)(radius * 2), (int)(radius * 2), false, Image.Format.Rgba8);
 
-		// 円を描画
-		for (int y = 0; y < image.GetHeight(); y++)
+		// 画像を読み込み
+		string texturePath = GetTexturePath();
+		var texture = GD.Load<Texture2D>(texturePath);
+
+		if (texture != null)
 		{
-			for (int x = 0; x < image.GetWidth(); x++)
-			{
-				float dx = x - radius;
-				float dy = y - radius;
-				float distance = Mathf.Sqrt(dx * dx + dy * dy);
+			visual.Texture = texture;
 
-				if (distance <= radius)
-				{
-					// 中心に向かって少し明るくするグラデーション
-					float brightness = 1.0f - (distance / radius) * 0.3f;
-					Color baseColor = GetColor();
-					image.SetPixel(x, y, new Color(
-						baseColor.R * brightness,
-						baseColor.G * brightness,
-						baseColor.B * brightness,
-						1.0f
-					));
-				}
-			}
+			// 画像サイズを取得して、目標サイズに合わせてスケール調整
+			Vector2 textureSize = texture.GetSize();
+			float targetSize = radius * 2; // 直径
+			float scale = targetSize / Mathf.Max(textureSize.X, textureSize.Y);
+			visual.Scale = new Vector2(scale, scale);
+		}
+		else
+		{
+			GD.PrintErr($"Failed to load texture: {texturePath}");
 		}
 
-		visual.Texture = ImageTexture.CreateFromImage(image);
 		visual.Centered = true;
 		AddChild(visual);
-
-		// デバッグ用のラベル
-		var label = new Label
-		{
-			Text = GetFruitName(),
-			Position = new Vector2(-radius / 2, -radius / 2),
-			Modulate = new Color(1, 1, 1, 0.8f)
-		};
-		label.AddThemeColorOverride("font_color", Colors.White);
-		label.AddThemeColorOverride("font_outline_color", Colors.Black);
-		label.AddThemeConstantOverride("outline_size", 2);
-		AddChild(label);
 	}
 
 	// 衝突時の処理
@@ -196,6 +177,26 @@ public partial class Fruit : RigidBody2D
 			FruitType.Melon => "メロン",
 			FruitType.Watermelon => "すいか",
 			_ => "不明"
+		};
+	}
+
+	// フルーツの画像パスを取得
+	private string GetTexturePath()
+	{
+		return Type switch
+		{
+			FruitType.Cherry => "res://fruits/cherry.png",
+			FruitType.Strawberry => "res://fruits/strawberry.png",
+			FruitType.Grape => "res://fruits/grape.png",
+			FruitType.Dekopon => "res://fruits/dekopon.png",
+			FruitType.Persimmon => "res://fruits/persimmon.png",
+			FruitType.Apple => "res://fruits/apple.png",
+			FruitType.Pear => "res://fruits/pear.png",
+			FruitType.Peach => "res://fruits/peach.png",
+			FruitType.Pineapple => "res://fruits/pineapple.png",
+			FruitType.Melon => "res://fruits/melon.png",
+			FruitType.Watermelon => "res://fruits/watermelon.png",
+			_ => ""
 		};
 	}
 
